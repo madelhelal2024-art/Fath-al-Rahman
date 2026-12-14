@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+.vercel/
+*.zip
+*.pptx
+*.aac
+*.pem
+*.key
+*Access*
+__pycache__/
+.vault-ref
