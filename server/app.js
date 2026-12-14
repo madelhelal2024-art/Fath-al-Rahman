@@ -42,7 +42,10 @@ function bundle(env,code,teacher){
  return one(code);
 }
 async function db(env,op,args){
- const r=await fetch(env.SUPABASE_URL+'/rest/v1/rpc/abrar_v1',{method:'POST',headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({token:env.SERVER_TOKEN,op,args}),signal:AbortSignal.timeout(12000)});
+ const catalog=op==='catalog';
+ const path=catalog?'abrar_catalog_v2':'abrar_v1';
+ const payload=catalog?{archive_sha:manifest.zip.digest}:{token:env.SERVER_TOKEN,op,args};
+ const r=await fetch(env.SUPABASE_URL+'/rest/v1/rpc/'+path,{method:'POST',headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)});
  if(!r.ok)throw Error('db');
  return r.json();
 }
@@ -60,8 +63,13 @@ export function makeHandler(env=process.env,transport=db){
   try{
    for(const k of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','SERVER_TOKEN','TEACHER_EMAIL','STUDENT_HASH','IDENTITY_KEY','VAULT_KEY'])if(!env[k])throw Error('config');
    if(req.method==='GET'){
-    await rpc('teacher',{revision:(await rpc('credential')).revision});
-    return send({ok:true,lessons:51});
+    const catalog=await rpc('catalog');
+    if(!Array.isArray(catalog)||catalog.length!==51||catalog.some((l,i)=>l.id!==i+1))throw Error('catalog');
+    const sum=k=>catalog.reduce((n,l)=>n+l[k],0);
+    const info={ok:true,lessons:catalog.length,edition:manifest.zip.digest.slice(0,12),
+     questions:sum('exercises'),listening:sum('listening'),matching:sum('matching'),placement:sum('placement')};
+    if(req.query?.catalog==='1')info.catalog=catalog;
+    return send(info);
    }
    if(req.method!=='POST')reject('method',405);
    const h=req.headers;

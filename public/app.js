@@ -1,4 +1,22 @@
-import {groups,lessons} from './catalog.js';
+import {groups,lessons as bundled} from './catalog.js';
+let lessons=bundled;
+let catalogRequest;
+async function refreshCatalog(){
+ // Always keep a complete local index for this deployment if the network drops.
+ if(catalogRequest)return;
+ catalogRequest=fetch('/api/portal?catalog=1',{cache:'no-store'});
+ try{
+  const response=await catalogRequest;
+  if(!response.ok)throw Error('catalog');
+  const {catalog}=await response.json();
+  const fields=['id','group','first','last','cards','exercises','listening','practice','matching','placement'];
+  if(!Array.isArray(catalog)||catalog.length!==bundled.length||catalog.some((row,i)=>
+   row.id!==i+1||typeof row.title!=='string'||typeof row.audio!=='boolean'||!groups[row.group]||
+   fields.some(k=>!Number.isSafeInteger(row[k])||row[k]<0)||!row.practice))throw Error('catalog');
+  lessons=catalog;
+  if($('#cards')&&!$('#cards').contains(document.activeElement))renderLessons();
+ }catch{catalogRequest=null}
+}
 import {unlock,download,present} from './player.js';
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
@@ -106,18 +124,32 @@ function shell(){
 }
 const searchField=label=>'<div class="search">'+icon('search')+'<input id="search" type="search" aria-label="'+label+'" placeholder="'+label+'"></div>';
 function courses(teacher){
- $('#body').innerHTML='<div class="banner"><div><h1>فتح الرحمن في تعليم كلمات القرآن</h1><p>٥١ درسًا مرتّبًا حسب الكتاب. الصوت متاح في الدروس من ١ إلى ١٠.</p></div><div class="row"><button class="primary" id="merged">'+icon('book')+'العرض المدمج</button>'+(teacher?'<button class="secondary" id="archive">'+icon('download')+'كل الملفات</button>':'')+'</div></div><div class="sectionHead"><h2>فهرس الدروس <small id="lessonCount"></small></h2>'+searchField('ابحث باسم الدرس أو رقمه')+'</div><div id="group" class="chips" aria-label="مجموعة الدروس"></div><section class="books" id="cards"></section>';
+ $('#body').innerHTML='<div class="banner"><div><h1>فتح الرحمن في تعليم كلمات القرآن</h1><p>في كل درس أسئلة واستماع وتوصيل ووضع بطاقات. تشمل الدروس العشرة الأولى تسجيلات القراءة أيضًا.</p></div><div class="row"><button class="primary" id="merged">'+icon('book')+'العرض المدمج</button>'+(teacher?'<button class="secondary" id="archive">'+icon('download')+'كل الملفات</button>':'')+'</div></div><div class="sectionHead"><h2>فهرس الدروس <small id="lessonCount"></small></h2>'+searchField('ابحث باسم الدرس أو رقمه')+'</div><div id="group" class="chips" aria-label="مجموعة الدروس"></div><section class="books" id="cards"></section>';
  click('#merged',()=>openDeck('all','فتح الرحمن',false));click('#archive',()=>openDeck('zip','حزمة الدروس',true));
  $('#search').value=query;$('#search').oninput=e=>{query=e.target.value;renderLessons()};
  $('#group').innerHTML=['الكل',...groups].map((x,i)=>'<button data-category="'+(i-1)+'">'+x+'</button>').join('');
- $$('[data-category]').forEach(el=>el.onclick=()=>{group=+el.dataset.category;renderLessons()});renderLessons();
+ $$('[data-category]').forEach(el=>el.onclick=()=>{group=+el.dataset.category;renderLessons()});renderLessons();refreshCatalog();
 }
 function renderLessons(){
  $$('[data-category]').forEach(el=>{const yes=+el.dataset.category===group;el.classList.toggle('on',yes);el.setAttribute('aria-pressed',String(yes))});
  const q=normalize(query),data=lessons.filter(x=>(group===-1||x.group===group)&&(!q||normalize(x.title).includes(q)||+q===x.id));
  $('#lessonCount').textContent=ar(data.length)+' من ٥١';
- $('#cards').innerHTML=data.map(x=>'<article class="lesson"><div class="spread"><div class="line num"><span class="number">'+ar(two(x.id))+'</span>'+groups[x.group]+'</div>'+(x.audio?'<span class="line listen">'+icon('audio')+'صوت</span>':'')+'</div><div class="info"><h3>'+x.title+'</h3><small>ص '+ar(x.first)+(x.last===x.first?'':' – '+ar(x.last))+' &nbsp; · &nbsp; عدد البطاقات '+ar(x.cards)+' &nbsp; · &nbsp; الأسئلة '+ar(x.exercises)+'</small></div><footer><button class="primary" data-open="'+x.id+'">'+icon('play')+'افتح الدرس</button><button class="tertiary" data-file="'+x.id+'" aria-label="تحميل '+x.title+'">'+icon('download')+'PowerPoint</button></footer></article>').join('')||'<p class="empty">لا توجد دروس مطابقة. جرّب اسمًا آخر أو اختر «الكل».</p>';
- $$('[data-open],[data-file]').forEach(btn=>btn.onclick=()=>{const n=Number(btn.dataset.open||btn.dataset.file);openDeck(two(n),lessons[n-1].title,!!btn.dataset.file)});
+ $('#cards').innerHTML=data.map(x=>{
+  const pages=ar(x.first)+(x.last===x.first?'':' – '+ar(x.last));
+  const title=safe(x.title);
+  return '<article class="lesson"><div class="spread"><div class="line num"><span class="number">'+ar(two(x.id))+'</span>'+groups[x.group]+'</div>'+
+   '<span class="line listen">'+icon('audio')+(x.audio?'قراءة واستماع':'استماع')+'</span></div>'+
+   '<div class="info"><h3>'+title+'</h3><small>ص '+pages+' &nbsp; · &nbsp; البطاقات '+ar(x.cards)+'</small>'+
+   '<small>أسئلة الدرس '+ar(x.exercises)+' &nbsp; · &nbsp; أسئلة الاستماع '+ar(x.listening)+'</small></div>'+
+   '<footer><button class="primary" data-open="'+x.id+'">'+icon('play')+'افتح الدرس</button>'+
+   '<button class="light" data-practice="'+x.id+'">التدريبات</button>'+
+   '<button class="tertiary" data-file="'+x.id+'" title="تحميل PowerPoint" aria-label="تحميل PowerPoint لدرس '+title+'">'+icon('download')+'</button></footer></article>';
+ }).join('')||'<p class="empty">لا توجد دروس مطابقة. جرّب اسمًا آخر أو اختر «الكل».</p>';
+ $$('[data-open],[data-file],[data-practice]').forEach(btn=>btn.onclick=()=>{
+  const n=Number(btn.dataset.open||btn.dataset.file||btn.dataset.practice);
+  const item=lessons[n-1];
+  openDeck(two(n),item.title,!!btn.dataset.file,btn.dataset.practice?item.practice:1);
+ });
 }
 const states={approved:'مقبول',pending:'قيد الانتظار',suspended:'موقوف',rejected:'مرفوض'};
 const acts={approve:'موافقة',reject:'رفض',transfer:'نقل الدخول',decline:'رفض النقل',suspend:'إيقاف',restore:'السماح بالدخول',reset:'فصل الجهاز'};
@@ -185,7 +217,7 @@ function closeDeck(){
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  active?.close();active=null;viewer.hidden=true;document.body.style.overflow='';$('#screen').replaceChildren();$('#saveDeck').onclick=null;
 }
-async function openDeck(code,title,save){
+async function openDeck(code,title,save,slide=1){
  if(controller||active)return;
  const local=new AbortController();controller=local;
  loader.querySelector('progress').value=0;$('#loadTitle').textContent=(save?'جارٍ تجهيز الملف…':'جارٍ فتح العرض…');loader.showModal();
@@ -195,7 +227,7 @@ async function openDeck(code,title,save){
   local.signal.throwIfAborted();
   if(save){download(bytes,meta.file);return}
   loader.close();viewer.hidden=false;document.body.style.overflow='hidden';$('#currentTitle').textContent=title;
-  const player=await present(bytes,$('#screen'),closeDeck,toast);
+  const player=await present(bytes,$('#screen'),closeDeck,toast,slide);
   if(local.signal.aborted||viewer.hidden){player.close();return}
   active=player;
   click('#saveDeck',()=>download(bytes,meta.file));$('#homeDeck').focus({preventScroll:true});

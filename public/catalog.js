@@ -8,7 +8,11 @@ export const lessons=[
   "last": 7,
   "cards": 29,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 29,
+  "practice": 31,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 2,
@@ -18,7 +22,11 @@ export const lessons=[
   "last": 12,
   "cards": 67,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 66,
+  "practice": 69,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 3,
@@ -28,7 +36,11 @@ export const lessons=[
   "last": 14,
   "cards": 52,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 52,
+  "practice": 54,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 4,
@@ -38,7 +50,11 @@ export const lessons=[
   "last": 16,
   "cards": 36,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 36,
+  "practice": 38,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 5,
@@ -48,7 +64,11 @@ export const lessons=[
   "last": 18,
   "cards": 44,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 44,
+  "practice": 46,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 6,
@@ -58,7 +78,11 @@ export const lessons=[
   "last": 20,
   "cards": 36,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 36,
+  "practice": 38,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 7,
@@ -68,7 +92,11 @@ export const lessons=[
   "last": 22,
   "cards": 46,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 46,
+  "practice": 48,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 8,
@@ -78,7 +106,11 @@ export const lessons=[
   "last": 23,
   "cards": 28,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 28,
+  "practice": 30,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 9,
@@ -88,7 +120,11 @@ export const lessons=[
   "last": 24,
   "cards": 14,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 28,
+  "practice": 16,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 10,
@@ -98,7 +134,11 @@ export const lessons=[
   "last": 26,
   "cards": 50,
   "exercises": 8,
-  "audio": true
+  "audio": true,
+  "listening": 50,
+  "practice": 52,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 11,
@@ -108,7 +148,11 @@ export const lessons=[
   "last": 27,
   "cards": 28,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 30,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 12,
@@ -118,7 +162,11 @@ export const lessons=[
   "last": 28,
   "cards": 14,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 16,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 13,
@@ -128,7 +176,11 @@ export const lessons=[
   "last": 30,
   "cards": 50,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 52,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 14,
@@ -138,7 +190,11 @@ export const lessons=[
   "last": 31,
   "cards": 28,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 30,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 15,
@@ -148,7 +204,11 @@ export const lessons=[
   "last": 32,
   "cards": 14,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 16,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 16,
@@ -158,7 +218,11 @@ export const lessons=[
   "last": 34,
   "cards": 50,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 52,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 17,
@@ -168,7 +232,11 @@ export const lessons=[
   "last": 35,
   "cards": 12,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 14,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 18,
@@ -178,7 +246,11 @@ export const lessons=[
   "last": 36,
   "cards": 20,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 22,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 19,
@@ -188,7 +260,11 @@ export const lessons=[
   "last": 37,
   "cards": 20,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 22,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 20,
@@ -198,7 +274,11 @@ export const lessons=[
   "last": 38,
   "cards": 15,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 17,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 21,
@@ -208,7 +288,11 @@ export const lessons=[
   "last": 39,
   "cards": 10,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 12,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 22,
@@ -218,7 +302,11 @@ export const lessons=[
   "last": 40,
   "cards": 28,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 30,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 23,
@@ -228,7 +316,11 @@ export const lessons=[
   "last": 41,
   "cards": 14,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 16,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 24,
@@ -238,7 +330,11 @@ export const lessons=[
   "last": 43,
   "cards": 24,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 26,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 25,
@@ -248,7 +344,11 @@ export const lessons=[
   "last": 44,
   "cards": 28,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 30,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 26,
@@ -258,7 +358,11 @@ export const lessons=[
   "last": 45,
   "cards": 14,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 16,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 27,
@@ -268,7 +372,11 @@ export const lessons=[
   "last": 47,
   "cards": 46,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 48,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 28,
@@ -278,7 +386,11 @@ export const lessons=[
   "last": 48,
   "cards": 28,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 30,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 29,
@@ -288,7 +400,11 @@ export const lessons=[
   "last": 49,
   "cards": 12,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 14,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 30,
@@ -298,7 +414,11 @@ export const lessons=[
   "last": 51,
   "cards": 46,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 48,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 31,
@@ -308,7 +428,11 @@ export const lessons=[
   "last": 52,
   "cards": 28,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 30,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 32,
@@ -318,7 +442,11 @@ export const lessons=[
   "last": 53,
   "cards": 14,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 16,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 33,
@@ -328,7 +456,11 @@ export const lessons=[
   "last": 55,
   "cards": 48,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 50,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 34,
@@ -338,7 +470,11 @@ export const lessons=[
   "last": 56,
   "cards": 16,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 18,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 35,
@@ -348,7 +484,11 @@ export const lessons=[
   "last": 58,
   "cards": 24,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 26,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 36,
@@ -358,7 +498,11 @@ export const lessons=[
   "last": 59,
   "cards": 27,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 29,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 37,
@@ -368,7 +512,11 @@ export const lessons=[
   "last": 61,
   "cards": 48,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 50,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 38,
@@ -378,7 +526,11 @@ export const lessons=[
   "last": 62,
   "cards": 27,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 29,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 39,
@@ -388,7 +540,11 @@ export const lessons=[
   "last": 64,
   "cards": 48,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 50,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 40,
@@ -398,7 +554,11 @@ export const lessons=[
   "last": 65,
   "cards": 27,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 29,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 41,
@@ -408,7 +568,11 @@ export const lessons=[
   "last": 67,
   "cards": 48,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 50,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 42,
@@ -418,7 +582,11 @@ export const lessons=[
   "last": 68,
   "cards": 20,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 22,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 43,
@@ -428,7 +596,11 @@ export const lessons=[
   "last": 69,
   "cards": 20,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 22,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 44,
@@ -438,7 +610,11 @@ export const lessons=[
   "last": 70,
   "cards": 8,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 10,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 45,
@@ -448,7 +624,11 @@ export const lessons=[
   "last": 71,
   "cards": 27,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 29,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 46,
@@ -458,7 +638,11 @@ export const lessons=[
   "last": 73,
   "cards": 56,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 58,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 47,
@@ -468,7 +652,11 @@ export const lessons=[
   "last": 74,
   "cards": 20,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 22,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 48,
@@ -478,7 +666,11 @@ export const lessons=[
   "last": 75,
   "cards": 20,
   "exercises": 5,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 22,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 49,
@@ -488,7 +680,11 @@ export const lessons=[
   "last": 76,
   "cards": 31,
   "exercises": 6,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 33,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 50,
@@ -498,7 +694,11 @@ export const lessons=[
   "last": 80,
   "cards": 128,
   "exercises": 8,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 130,
+  "matching": 1,
+  "placement": 1
  },
  {
   "id": 51,
@@ -508,6 +708,10 @@ export const lessons=[
   "last": 84,
   "cards": 34,
   "exercises": 8,
-  "audio": false
+  "audio": false,
+  "listening": 3,
+  "practice": 36,
+  "matching": 1,
+  "placement": 1
  }
 ];

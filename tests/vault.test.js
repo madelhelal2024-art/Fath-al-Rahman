@@ -24,7 +24,7 @@ test('Original archive, 52 PPTX files and merged presentation',{skip:!process.en
  assert.equal(zip.length,index.zip.length);assert.equal(hash(zip),index.zip.digest);
  const all=raw('all');
  if(process.env.ORIGINALS){
-  assert.ok(zip.equals(readFileSync(process.env.ORIGINALS+'/Abrar-Lessons.zip')));
-  assert.ok(all.equals(readFileSync(process.env.ORIGINALS+'/Abrar-All.pptx')));
+  assert.ok(zip.equals(readFileSync(process.env.ORIGINALS+'/Abrar-51-Lessons.zip')));
+  assert.ok(all.equals(readFileSync(process.env.ORIGINALS+'/Abrar-All-Interactive.pptx')));
  }
 });

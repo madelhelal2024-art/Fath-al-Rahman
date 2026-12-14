@@ -21,8 +21,8 @@ def seal(code,plain):
         (dest/path).write_bytes(data);names.append(path)
     return {'code':code,'parts':names,'length':len(plain),'digest':sha(plain)}
 out={}
-b=(src/'Abrar-Lessons.zip').read_bytes()
-with ZipFile(src/'Abrar-Lessons.zip') as z:
+b=(src/'Abrar-51-Lessons.zip').read_bytes()
+with ZipFile(src/'Abrar-51-Lessons.zip') as z:
     seq=z.infolist()
     assert len(seq)==52 and seq[0].header_offset==0
     for n,f in enumerate(seq):
@@ -31,7 +31,7 @@ with ZipFile(src/'Abrar-Lessons.zip') as z:
         assert f.filename==('00-Start.pptx' if n==0 else 'Abrar-'+code+'.pptx')
         end=seq[n+1].header_offset if n+1<len(seq) else len(b)
         out[code]=seal(code,b[f.header_offset:end])|dict(file=f.filename,size=f.file_size,sha256=sha(z.read(f)),compressed=f.compress_size)
-out['all']=seal('all',(src/'Abrar-All.pptx').read_bytes())|dict(file='Abrar-All.pptx')
-out['zip']={'file':'Abrar-Lessons.zip','length':len(b),'digest':sha(b)}
+out['all']=seal('all',(src/'Abrar-All-Interactive.pptx').read_bytes())|dict(file='Abrar-All-Interactive.pptx')
+out['zip']={'file':'Abrar-51-Lessons.zip','length':len(b),'digest':sha(b)}
 (root/'server'/'manifest.json').write_text(json.dumps(out,indent=2))
 print(len(out),'records',sum(len(o.get('parts',[])) for o in out.values()),'pieces')
