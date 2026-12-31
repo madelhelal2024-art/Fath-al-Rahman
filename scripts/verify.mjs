@@ -28,16 +28,3 @@ async function get(name){
 await Promise.all(Array.from({length:8},async()=>{while(queue.length)await get(queue.pop())}));
 console.log('Verified '+parts.length+' encrypted files');
 
-// Check production dependencies without logging credentials, responses or user data.
-if(process.env.VERCEL_ENV==='production'){
- const {SUPABASE_URL:url,SUPABASE_PUBLISHABLE_KEY:apikey,SERVER_TOKEN:token}=process.env;
- for(const [name,body] of [['abrar_catalog_v2',{archive_sha:all.zip.digest}],['abrar_v1',{token,op:'credential',args:{}}]]){
-  try{
-   const endpoint=new URL(url);
-   if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(endpoint.origin))throw Error('host');
-   const res=await fetch(endpoint.origin+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(7000)});
-   const data=await res.json().catch(()=>null);
-   console.log('Abrar health',name,res.status,Array.isArray(data)?data.length:data?.hash?'configured':/^(PGRST\d+|\d{5})$/.test(data?.code)?data.code:'unavailable');
-  }catch(e){console.log('Abrar health',name,e.cause?.code||e.name)}
- }
-}

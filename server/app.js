@@ -36,12 +36,10 @@ function verify(env,value){
  const obj=JSON.parse(Buffer.from(d,'base64url').toString('utf8'));
  return obj.exp>Date.now()?obj:null;
 }
-function bundle(env,code,teacher){
- const one=id=>({...manifest[id],key:key(Buffer.from(env.VAULT_KEY,'hex'),'deck-v1/'+id,'base64')});
- if(code==='zip'&&teacher)return {...manifest.zip,sequence:Array.from({length:52},(_,n)=>one(String(n).padStart(2,'0')))};
- if(typeof code!=='string'||! /^(?:0[1-9]|[1-4][0-9]|5[01]|all)$/.test(code))reject('forbidden',403);
- if(code==='01' && env.ABRAR_LESSON01_KEY) return {...manifest.lesson01,key:env.ABRAR_LESSON01_KEY};
- return one(code);
+function bundle(env,code){
+ if(code!=='01')reject('forbidden',403);
+ if(!env.ABRAR_LESSON01_KEY)throw Error('config');
+ return {...manifest.lesson01,key:env.ABRAR_LESSON01_KEY};
 }
 async function db(env,op,args){
  const catalog=op==='catalog';
@@ -65,13 +63,9 @@ export function makeHandler(env=process.env,transport=db){
   try{
    for(const k of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','SERVER_TOKEN','TEACHER_EMAIL','STUDENT_HASH','IDENTITY_KEY','VAULT_KEY'])if(!env[k])throw Error('config');
    if(req.method==='GET'){
-    let catalog;
-    try { catalog=await rpc('catalog'); } catch { catalog=null; }
-    let source='database';
-    if(!Array.isArray(catalog)||catalog.length!==51||catalog.some((l,i)=>l.id!==i+1)){catalog=structuredClone(localLessons);source='bundled';}
-    if(env.ABRAR_LESSON01_KEY) Object.assign(catalog[0],{first:1,last:7,practice:31,exercises:8,listening:8,matching:0,placement:0});
+    const catalog=localLessons,source='bundled';
     const sum=k=>catalog.reduce((n,l)=>n+l[k],0);
-    const info={ok:true,source,lessons:catalog.length,edition:manifest.zip.digest.slice(0,12),
+    const info={ok:true,source,lessons:catalog.length,edition:manifest.lesson01.digest.slice(0,12),
      questions:sum('exercises'),listening:sum('listening'),matching:sum('matching'),placement:sum('placement')};
     if(req.query?.catalog==='1')info.catalog=catalog;
     return send(info);
@@ -99,9 +93,17 @@ export function makeHandler(env=process.env,transport=db){
     const ip=String(h['x-vercel-forwarded-for']||h['x-real-ip']||req.socket?.remoteAddress||'unknown').split(',')[0].trim();
     if(!(await rpc('throttle',{kind,id:key(env.IDENTITY_KEY,'limit/'+kind+'/'+ip)})).ok)reject('limit',429);
    };
+   // Named, revocable standalone enrollment for lesson 01 only.
+   const enrollment=env.ABRAR_STUDENT_01?JSON.parse(env.ABRAR_STUDENT_01):null;
+   const enrolled=email=>enrollment && enrollment.email===email && email!==env.TEACHER_EMAIL;
    if(op==='login'){
     const {role,password}=data, email=readMail(data.email);
     if(!['teacher','student'].includes(role)||typeof password!=='string'||password.length>160||!password)reject('badlogin',401);
+    if(role==='student' && enrolled(email)){
+     if(!await check(password,enrollment.hash))reject('badlogin',401);
+     issue({role,email,device,lesson:'01',revision:enrollment.revision});
+     return send({role,email,state:'approved'});
+    }
     await limit(role);
     if(role==='teacher'){
      const auth=await rpc('credential');
@@ -118,6 +120,11 @@ export function makeHandler(env=process.env,transport=db){
    if(role==='student'){
     if(s.device!==device)reject('expired',401);
     if(op!=='me'&&op!=='open')reject('forbidden',403);
+    if(s.lesson){
+     if(s.lesson!=='01'||!enrolled(email)||s.revision!==enrollment.revision)reject('expired',401);
+     if(op==='me')return send({email,role,state:'approved'});
+     return send(bundle(env,data.code));
+    }
     const info=await rpc('status',{email,device});
     if(op==='me')return send({email,role,...info});
     if(info.state!=='approved')reject('private',403);

@@ -1,22 +1,3 @@
-import {groups,lessons as bundled} from './catalog.js';
-let lessons=bundled;
-let catalogRequest;
-async function refreshCatalog(){
- // Always keep a complete local index for this deployment if the network drops.
- if(catalogRequest)return;
- catalogRequest=fetch('/api/portal?catalog=1',{cache:'no-store'});
- try{
-  const response=await catalogRequest;
-  if(!response.ok)throw Error('catalog');
-  const {catalog}=await response.json();
-  const fields=['id','group','first','last','cards','exercises','listening','practice','matching','placement'];
-  if(!Array.isArray(catalog)||catalog.length!==bundled.length||catalog.some((row,i)=>
-   row.id!==i+1||typeof row.title!=='string'||typeof row.audio!=='boolean'||!groups[row.group]||
-   fields.some(k=>!Number.isSafeInteger(row[k])||row[k]<0)||!row.practice))throw Error('catalog');
-  lessons=catalog;
-  if($('#cards')&&!$('#cards').contains(document.activeElement))renderLessons();
- }catch{catalogRequest=null}
-}
 import {unlock,download,present} from './player.js';
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
@@ -63,8 +44,8 @@ async function api(op,body={},signal){
  }
  return value;
 }
-const brand=(txt='منصّة تعلّم القراءة')=>'<div class="brand"><img class="logo" src="/ui/abrar.png" alt="شبكة أبرار"><div><b>مركز أبرار</b><small>'+txt+'</small></div></div>';
-const art='<div class="art"><div class="spark" aria-hidden="true">✦</div><h2>فتح الرحمن</h2><p>في تعليم كلمات القرآن</p><div class="letters" aria-hidden="true"><span>بَ</span><span>بِ</span><span>بُ</span></div><div class="ribbon"><span>٥١ درسًا</span><b>·</b><span>تدريبات تفاعلية</span><b>·</b><span>تسجيلات صوتية</span></div></div>';
+const brand=(txt='منصّة تعلّم القراءة')=>'<div class="brand"><img class="logo" src="/ui/abrar.png" alt="شبكة أبرار"><div><b>أكاديمية أبرار</b><small>'+txt+'</small></div></div>';
+const art='<div class="art"><div class="spark" aria-hidden="true">✦</div><h2>الحروف العربية</h2><p>الدرس الأول</p><div class="letters" aria-hidden="true"><span>ا</span><span>ب</span><span>ت</span></div><div class="ribbon"><span>٢٩ حرفًا</span><b>·</b><span>تدريبات تفاعلية</span><b>·</b><span>تسجيلات صوتية</span></div></div>';
 const authFrame=content=>'<main class="auth"><div class="welcome"><section class="sign">'+brand()+content+'</section>'+art+'</div></main>';
 const mailField='<div><label for="email">البريد الإلكتروني</label><input type="email" id="email" required dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com"></div>';
 const passField=(id,title,ac='current-password')=>'<div><label for="'+id+'">'+title+'</label><div class="passwordbox"><input type="password" id="'+id+'" required dir="ltr" maxlength="160" autocomplete="'+ac+'" placeholder="••••••••" '+(ac==='new-password'?'minlength="12"':'')+'><button type="button" data-reveal="'+id+'" aria-label="إظهار كلمة المرور" aria-pressed="false">'+icon('eye')+'</button></div></div>';
@@ -87,7 +68,7 @@ function end(){
 }
 async function logout(){try{await api('logout');end()}catch(e){toast(failure(e))}}
 const waitingText={
- pending:['طلبك بانتظار الموافقة','طابق هذا الرمز مع المعلّم. ستفتح الدروس هنا بمجرد موافقته على طلبك.'],
+ pending:['طلبك بانتظار الموافقة','طابق هذا الرمز مع المعلّم. سيفتح الدرس هنا بمجرد موافقته على طلبك.'],
  'pending-device':['طلب دخول من جهاز جديد','اعرض الرمز على المعلّم ليوافق على نقل الدخول إلى هذا المتصفّح.'],
  busy:['هناك طلب قائم لهذا البريد','تواصل مع المعلّم لمراجعة الطلب السابق، ثم سجّل الدخول من هذا الجهاز.'],
  inactive:['هذا الجهاز غير معتمد','سجّل الدخول مجددًا لطلب الموافقة على هذا الجهاز.'],
@@ -123,33 +104,11 @@ function shell(){
  click('#settings',password);if(people)teacherPage();else courses(teacher);
 }
 const searchField=label=>'<div class="search">'+icon('search')+'<input id="search" type="search" aria-label="'+label+'" placeholder="'+label+'"></div>';
-function courses(teacher){
- $('#body').innerHTML='<div class="banner"><div><h1>فتح الرحمن في تعليم كلمات القرآن</h1><p>تشمل التدريبات أسئلة استماع وأنشطة توصيل ووضع بطاقات. تشمل الدروس العشرة الأولى تسجيلات القراءة أيضًا.</p></div><div class="row"><button class="primary" id="merged">'+icon('book')+'العرض المدمج</button>'+(teacher?'<button class="secondary" id="archive">'+icon('download')+'كل الملفات</button>':'')+'</div></div><div class="sectionHead"><h2>فهرس الدروس <small id="lessonCount"></small></h2>'+searchField('ابحث باسم الدرس أو رقمه')+'</div><div id="group" class="chips" aria-label="مجموعة الدروس"></div><section class="books" id="cards"></section>';
- click('#merged',()=>openDeck('all','فتح الرحمن',false));click('#archive',()=>openDeck('zip','حزمة الدروس',true));
- $('#search').value=query;$('#search').oninput=e=>{query=e.target.value;renderLessons()};
- $('#group').innerHTML=['الكل',...groups].map((x,i)=>'<button data-category="'+(i-1)+'">'+x+'</button>').join('');
- $$('[data-category]').forEach(el=>el.onclick=()=>{group=+el.dataset.category;renderLessons()});renderLessons();refreshCatalog();
-}
-function renderLessons(){
- $$('[data-category]').forEach(el=>{const yes=+el.dataset.category===group;el.classList.toggle('on',yes);el.setAttribute('aria-pressed',String(yes))});
- const q=normalize(query),data=lessons.filter(x=>(group===-1||x.group===group)&&(!q||normalize(x.title).includes(q)||+q===x.id));
- $('#lessonCount').textContent=ar(data.length)+' من ٥١';
- $('#cards').innerHTML=data.map(x=>{
-  const pages=x.id===1&&x.first===1?'١، ٦، ٧':ar(x.first)+(x.last===x.first?'':' – '+ar(x.last));
-  const title=safe(x.title);
-  return '<article class="lesson"><div class="spread"><div class="line num"><span class="number">'+ar(two(x.id))+'</span>'+groups[x.group]+'</div>'+
-   '<span class="line listen">'+icon('audio')+(x.audio?'قراءة واستماع':'استماع')+'</span></div>'+
-   '<div class="info"><h3>'+title+'</h3><small>ص '+pages+' &nbsp; · &nbsp; البطاقات '+ar(x.cards)+'</small>'+
-   '<small>أسئلة الدرس '+ar(x.exercises)+' &nbsp; · &nbsp; أسئلة الاستماع '+ar(x.listening)+'</small></div>'+
-   '<footer><button class="primary" data-open="'+x.id+'">'+icon('play')+'افتح الدرس</button>'+
-   '<button class="light" data-practice="'+x.id+'">التدريبات</button>'+
-   '<button class="tertiary" data-file="'+x.id+'" title="تحميل PowerPoint" aria-label="تحميل PowerPoint لدرس '+title+'">'+icon('download')+'</button></footer></article>';
- }).join('')||'<p class="empty">لا توجد دروس مطابقة. جرّب اسمًا آخر أو اختر «الكل».</p>';
- $$('[data-open],[data-file],[data-practice]').forEach(btn=>btn.onclick=()=>{
-  const n=Number(btn.dataset.open||btn.dataset.file||btn.dataset.practice);
-  const item=lessons[n-1];
-  openDeck(two(n),item.title,!!btn.dataset.file,btn.dataset.practice?item.practice:1);
- });
+function courses(){
+ $('#body').innerHTML='<section class="banner"><div><p>الدرس الأول</p><h1>الحروف العربية</h1><p>استمع إلى نطق الحروف، ثم اختبر نفسك في ٨ أسئلة.</p></div><div class="row" style="flex-wrap:wrap;flex-shrink:1"><button class="primary" id="read01">'+icon('book')+'افتح الدرس</button><button class="secondary" id="practice01">التدريبات</button><button class="secondary" id="file01">'+icon('download')+'تحميل الباوربوينت</button></div></section>';
+ click('#read01',()=>openDeck('01','الحروف العربية',false,1));
+ click('#practice01',()=>openDeck('01','الحروف العربية',false,31));
+ click('#file01',()=>openDeck('01','الحروف العربية',true));
 }
 const states={approved:'مقبول',pending:'قيد الانتظار',suspended:'موقوف',rejected:'مرفوض'};
 const acts={approve:'موافقة',reject:'رفض',transfer:'نقل الدخول',decline:'رفض النقل',suspend:'إيقاف',restore:'السماح بالدخول',reset:'فصل الجهاز'};
