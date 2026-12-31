@@ -1,154 +1,4 @@
 {
-  "00": {
-    "code": "00",
-    "parts": [
-      "554d6caa4257f0034d78aa5a51e58ffb.bin"
-    ],
-    "length": 542091,
-    "digest": "02ca112ae062fa0a77c9feaf82b9157b3728895e396aa1ac8aa5828fdcd836c7",
-    "file": "00-Start.pptx",
-    "size": 554247,
-    "sha256": "b0db8f93bd7965fea798e1cb59c33fd4b81fcee634870b67cbba96cb8fa86328",
-    "compressed": 542048
-  },
-  "01": {
-    "code": "01",
-    "parts": [
-      "b16a9f3d799054caca00ae6353c90c50.bin",
-      "0b1c21b877817804a2115e8e706228f6.bin",
-      "76de080d50e6bb63faef3dda68f35f77.bin"
-    ],
-    "length": 3308476,
-    "digest": "c94ebd59ccd2379fdb231bcf42fcd1a24fe0dc52224ffa00cddecacef5082c83",
-    "file": "Abrar-01.pptx",
-    "size": 3580131,
-    "sha256": "8af1ddc09dec5c5cf9a5e953e4e82d37b7ca740ec633a02c058a62e5a93fb467",
-    "compressed": 3308433
-  },
-  "02": {
-    "code": "02",
-    "parts": [
-      "f82b65eae98352f0a86ed650d8f91a6e.bin",
-      "35cc220c8f826d2d9de696ff46cdc815.bin",
-      "f895fffcd24258ed0048c3c9e7cd932a.bin",
-      "09f454f7510dcaca925f23094e179205.bin",
-      "15c709fd899d6bda57ec0d198548e86e.bin",
-      "d92fb68a83f000c22ff4f0dafe34c496.bin",
-      "9edf1bfb5142676cd6b984cdad177a75.bin"
-    ],
-    "length": 7671208,
-    "digest": "a85fdc63c4a8e9c287ed5b1ce2c986af9602154a08f0a0a0a7aad27eeb493ede",
-    "file": "Abrar-02.pptx",
-    "size": 8176426,
-    "sha256": "8e0e7863e0b18fd86c98a181ade27576e04aea80d0e9bdd67a4a45e6b5d52527",
-    "compressed": 7671165
-  },
-  "03": {
-    "code": "03",
-    "parts": [
-      "149aca9288c3e55e488714673cdc84e5.bin",
-      "1f046f2d48666faa02fa3905b8ca6e90.bin",
-      "17f80b0c676ae691d6ab9dafe59a5c3b.bin",
-      "21871527fb5739748b04d287cddc9a1c.bin",
-      "ee521fa775ecc4b5d7b085ce9ae439d4.bin"
-    ],
-    "length": 5629383,
-    "digest": "c9adec79bbfb55dadfeb75e99c1e13462e97c352a16c08f9c95054a164cc55f5",
-    "file": "Abrar-03.pptx",
-    "size": 6037460,
-    "sha256": "e368148fd55971198816ab8da57036e1ab14efce81933432d4e3c7b197e15845",
-    "compressed": 5629340
-  },
-  "04": {
-    "code": "04",
-    "parts": [
-      "2b63d7550a50c2f8ae86bc8e85c565c5.bin",
-      "d3963c208d05f4c3b4e5a01029b0d2b1.bin",
-      "2ee70de0d1845799d767ae3843d7559a.bin",
-      "718a79d9753292e808c6a428bfceb40d.bin"
-    ],
-    "length": 4264767,
-    "digest": "e73f998c684b3d654f15de36a4616e1e2773d4508fe997b956a5fe58216717c6",
-    "file": "Abrar-04.pptx",
-    "size": 4578329,
-    "sha256": "42baf8764a398193be849730113f9911a78fe294f033bb416c1d49e0dc898147",
-    "compressed": 4264724
-  },
-  "05": {
-    "code": "05",
-    "parts": [
-      "ec743bcf0b08eb8f2cb1198167ed9894.bin",
-      "19a0e6f9655bc3f7706acac08fff6960.bin",
-      "f778e5712c23846ac2ce2b2e87fbbba9.bin",
-      "91f50ed90f9d86d102c4aaf97d3899ee.bin",
-      "8752936b49a48b09cb4de8d5dd954a39.bin"
-    ],
-    "length": 5200123,
-    "digest": "8fc2ee9079d32e16094a2b8bb418abe029dc01fa65db2d3465a3e0616673f5cd",
-    "file": "Abrar-05.pptx",
-    "size": 5542312,
-    "sha256": "10324c3f03bdacd9034a30e6db317c12c55e26c11ad8c9dbb28c47059877a5c1",
-    "compressed": 5200080
-  },
-  "06": {
-    "code": "06",
-    "parts": [
-      "6f14d4a7ba8233662243606c063c56ef.bin",
-      "e8adfdf4a702e2565b27eae54dd9f886.bin",
-      "c9fbe1eb7897b05721a5e863a7ba6f9e.bin",
-      "59dc7cd6f580de3e2339141b5c6f5208.bin"
-    ],
-    "length": 4423173,
-    "digest": "0a3e0570c179c46831201d4b2641f659be1eb050346f7abf73767da3a5bbab04",
-    "file": "Abrar-06.pptx",
-    "size": 4726658,
-    "sha256": "17c3eb7c22b7864ceda41855f1573104a95181d476d0b3af606586d0028c9d58",
-    "compressed": 4423130
-  },
-  "07": {
-    "code": "07",
-    "parts": [
-      "f689bf4995fb3d5c0903fa297b407cb4.bin",
-      "1a6484da1b979918749c4c2bb2bccdf3.bin",
-      "2e3c9880176ec1f9ba247f827049e381.bin",
-      "a76dee9c6f36a03e4a95979f03f8c947.bin",
-      "200cda10407944899d1df975ade45ec5.bin"
-    ],
-    "length": 5518083,
-    "digest": "ef3ef581ac78d8397fd822473b3f303df2a2042ec2d8f7078b6bc36b0ed460f0",
-    "file": "Abrar-07.pptx",
-    "size": 5864603,
-    "sha256": "45aebddd4b8e04e7b95c0f14e2762dcd59c6349b381fac01c600fa0a2b0c364c",
-    "compressed": 5518040
-  },
-  "08": {
-    "code": "08",
-    "parts": [
-      "085d6fe2b78cadd7c009b5e0622e1810.bin",
-      "7acc635bbefd6d2099c716f43fe8fc95.bin",
-      "dce98e28623316c5fde6bb7dc1e963e1.bin"
-    ],
-    "length": 3517854,
-    "digest": "6c191186d23244ec682a51d8f10a8bd7041ee498a0d8fe250f1865c491324ae5",
-    "file": "Abrar-08.pptx",
-    "size": 3764644,
-    "sha256": "674221fda381a0715ad4ff4df3b52fe8f85131f2f75181e57574716f11578919",
-    "compressed": 3517811
-  },
-  "09": {
-    "code": "09",
-    "parts": [
-      "1883796267af4683f6bd048a42129d20.bin",
-      "90d086156c3b56636f3cd22fff4550e5.bin",
-      "5d358094033d905b22a16846728da6d7.bin"
-    ],
-    "length": 3509429,
-    "digest": "bd49916f809a4eb53bc1850e80d2bc77c9ee34c28bd7d5830920659b1cbb16bc",
-    "file": "Abrar-09.pptx",
-    "size": 3722249,
-    "sha256": "d56339a0fd72776371c3ad3ed52d34bf26f9b1cdc204dbb708d16fbcbaf93a54",
-    "compressed": 3509386
-  },
   "10": {
     "code": "10",
     "parts": [
@@ -699,6 +549,156 @@
     "sha256": "7e4c9aa722e75d853e870d52f3770e9e44ce8942c39285f3fb73e89c40ddecfd",
     "compressed": 1918079
   },
+  "00": {
+    "code": "00",
+    "parts": [
+      "554d6caa4257f0034d78aa5a51e58ffb.bin"
+    ],
+    "length": 542091,
+    "digest": "02ca112ae062fa0a77c9feaf82b9157b3728895e396aa1ac8aa5828fdcd836c7",
+    "file": "00-Start.pptx",
+    "size": 554247,
+    "sha256": "b0db8f93bd7965fea798e1cb59c33fd4b81fcee634870b67cbba96cb8fa86328",
+    "compressed": 542048
+  },
+  "01": {
+    "code": "01",
+    "parts": [
+      "b16a9f3d799054caca00ae6353c90c50.bin",
+      "0b1c21b877817804a2115e8e706228f6.bin",
+      "76de080d50e6bb63faef3dda68f35f77.bin"
+    ],
+    "length": 3308476,
+    "digest": "c94ebd59ccd2379fdb231bcf42fcd1a24fe0dc52224ffa00cddecacef5082c83",
+    "file": "Abrar-01.pptx",
+    "size": 3580131,
+    "sha256": "8af1ddc09dec5c5cf9a5e953e4e82d37b7ca740ec633a02c058a62e5a93fb467",
+    "compressed": 3308433
+  },
+  "02": {
+    "code": "02",
+    "parts": [
+      "f82b65eae98352f0a86ed650d8f91a6e.bin",
+      "35cc220c8f826d2d9de696ff46cdc815.bin",
+      "f895fffcd24258ed0048c3c9e7cd932a.bin",
+      "09f454f7510dcaca925f23094e179205.bin",
+      "15c709fd899d6bda57ec0d198548e86e.bin",
+      "d92fb68a83f000c22ff4f0dafe34c496.bin",
+      "9edf1bfb5142676cd6b984cdad177a75.bin"
+    ],
+    "length": 7671208,
+    "digest": "a85fdc63c4a8e9c287ed5b1ce2c986af9602154a08f0a0a0a7aad27eeb493ede",
+    "file": "Abrar-02.pptx",
+    "size": 8176426,
+    "sha256": "8e0e7863e0b18fd86c98a181ade27576e04aea80d0e9bdd67a4a45e6b5d52527",
+    "compressed": 7671165
+  },
+  "03": {
+    "code": "03",
+    "parts": [
+      "149aca9288c3e55e488714673cdc84e5.bin",
+      "1f046f2d48666faa02fa3905b8ca6e90.bin",
+      "17f80b0c676ae691d6ab9dafe59a5c3b.bin",
+      "21871527fb5739748b04d287cddc9a1c.bin",
+      "ee521fa775ecc4b5d7b085ce9ae439d4.bin"
+    ],
+    "length": 5629383,
+    "digest": "c9adec79bbfb55dadfeb75e99c1e13462e97c352a16c08f9c95054a164cc55f5",
+    "file": "Abrar-03.pptx",
+    "size": 6037460,
+    "sha256": "e368148fd55971198816ab8da57036e1ab14efce81933432d4e3c7b197e15845",
+    "compressed": 5629340
+  },
+  "04": {
+    "code": "04",
+    "parts": [
+      "2b63d7550a50c2f8ae86bc8e85c565c5.bin",
+      "d3963c208d05f4c3b4e5a01029b0d2b1.bin",
+      "2ee70de0d1845799d767ae3843d7559a.bin",
+      "718a79d9753292e808c6a428bfceb40d.bin"
+    ],
+    "length": 4264767,
+    "digest": "e73f998c684b3d654f15de36a4616e1e2773d4508fe997b956a5fe58216717c6",
+    "file": "Abrar-04.pptx",
+    "size": 4578329,
+    "sha256": "42baf8764a398193be849730113f9911a78fe294f033bb416c1d49e0dc898147",
+    "compressed": 4264724
+  },
+  "05": {
+    "code": "05",
+    "parts": [
+      "ec743bcf0b08eb8f2cb1198167ed9894.bin",
+      "19a0e6f9655bc3f7706acac08fff6960.bin",
+      "f778e5712c23846ac2ce2b2e87fbbba9.bin",
+      "91f50ed90f9d86d102c4aaf97d3899ee.bin",
+      "8752936b49a48b09cb4de8d5dd954a39.bin"
+    ],
+    "length": 5200123,
+    "digest": "8fc2ee9079d32e16094a2b8bb418abe029dc01fa65db2d3465a3e0616673f5cd",
+    "file": "Abrar-05.pptx",
+    "size": 5542312,
+    "sha256": "10324c3f03bdacd9034a30e6db317c12c55e26c11ad8c9dbb28c47059877a5c1",
+    "compressed": 5200080
+  },
+  "06": {
+    "code": "06",
+    "parts": [
+      "6f14d4a7ba8233662243606c063c56ef.bin",
+      "e8adfdf4a702e2565b27eae54dd9f886.bin",
+      "c9fbe1eb7897b05721a5e863a7ba6f9e.bin",
+      "59dc7cd6f580de3e2339141b5c6f5208.bin"
+    ],
+    "length": 4423173,
+    "digest": "0a3e0570c179c46831201d4b2641f659be1eb050346f7abf73767da3a5bbab04",
+    "file": "Abrar-06.pptx",
+    "size": 4726658,
+    "sha256": "17c3eb7c22b7864ceda41855f1573104a95181d476d0b3af606586d0028c9d58",
+    "compressed": 4423130
+  },
+  "07": {
+    "code": "07",
+    "parts": [
+      "f689bf4995fb3d5c0903fa297b407cb4.bin",
+      "1a6484da1b979918749c4c2bb2bccdf3.bin",
+      "2e3c9880176ec1f9ba247f827049e381.bin",
+      "a76dee9c6f36a03e4a95979f03f8c947.bin",
+      "200cda10407944899d1df975ade45ec5.bin"
+    ],
+    "length": 5518083,
+    "digest": "ef3ef581ac78d8397fd822473b3f303df2a2042ec2d8f7078b6bc36b0ed460f0",
+    "file": "Abrar-07.pptx",
+    "size": 5864603,
+    "sha256": "45aebddd4b8e04e7b95c0f14e2762dcd59c6349b381fac01c600fa0a2b0c364c",
+    "compressed": 5518040
+  },
+  "08": {
+    "code": "08",
+    "parts": [
+      "085d6fe2b78cadd7c009b5e0622e1810.bin",
+      "7acc635bbefd6d2099c716f43fe8fc95.bin",
+      "dce98e28623316c5fde6bb7dc1e963e1.bin"
+    ],
+    "length": 3517854,
+    "digest": "6c191186d23244ec682a51d8f10a8bd7041ee498a0d8fe250f1865c491324ae5",
+    "file": "Abrar-08.pptx",
+    "size": 3764644,
+    "sha256": "674221fda381a0715ad4ff4df3b52fe8f85131f2f75181e57574716f11578919",
+    "compressed": 3517811
+  },
+  "09": {
+    "code": "09",
+    "parts": [
+      "1883796267af4683f6bd048a42129d20.bin",
+      "90d086156c3b56636f3cd22fff4550e5.bin",
+      "5d358094033d905b22a16846728da6d7.bin"
+    ],
+    "length": 3509429,
+    "digest": "bd49916f809a4eb53bc1850e80d2bc77c9ee34c28bd7d5830920659b1cbb16bc",
+    "file": "Abrar-09.pptx",
+    "size": 3722249,
+    "sha256": "d56339a0fd72776371c3ad3ed52d34bf26f9b1cdc204dbb708d16fbcbaf93a54",
+    "compressed": 3509386
+  },
   "all": {
     "code": "all",
     "parts": [
@@ -765,5 +765,20 @@
     "file": "Abrar-51-Lessons.zip",
     "length": 117890004,
     "digest": "43be3661fced7a551869fad6b6f0a3e5924bcd2dfdcf978bc6db19b499caf301"
+  },
+  "lesson01": {
+    "code": "01",
+    "file": "Abrar-01-Updated.pptx",
+    "length": 2416122,
+    "digest": "eea2e257d275b5010973055c32cad5ba7a988a4d2cabfd563b8613b780386642",
+    "parts": [
+      "1144a508194b79a1e46e2841a89e4f39.bin",
+      "8e11c6913d6ca378095ffef24354198f.bin",
+      "f614fc508d57784be1a5f9137e45467f.bin",
+      "4d0c39cce439f3f0ea092b49b9fbf324.bin",
+      "416d927b54c3654420976ab56de70289.bin",
+      "e15e0c28d11b61b3f2ab4f034546f867.bin",
+      "e0b4c431b5fb1d6a025b41646286e47a.bin"
+    ]
   }
 }

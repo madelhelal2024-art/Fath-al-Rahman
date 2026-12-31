@@ -124,7 +124,7 @@ function shell(){
 }
 const searchField=label=>'<div class="search">'+icon('search')+'<input id="search" type="search" aria-label="'+label+'" placeholder="'+label+'"></div>';
 function courses(teacher){
- $('#body').innerHTML='<div class="banner"><div><h1>فتح الرحمن في تعليم كلمات القرآن</h1><p>في كل درس أسئلة واستماع وتوصيل ووضع بطاقات. تشمل الدروس العشرة الأولى تسجيلات القراءة أيضًا.</p></div><div class="row"><button class="primary" id="merged">'+icon('book')+'العرض المدمج</button>'+(teacher?'<button class="secondary" id="archive">'+icon('download')+'كل الملفات</button>':'')+'</div></div><div class="sectionHead"><h2>فهرس الدروس <small id="lessonCount"></small></h2>'+searchField('ابحث باسم الدرس أو رقمه')+'</div><div id="group" class="chips" aria-label="مجموعة الدروس"></div><section class="books" id="cards"></section>';
+ $('#body').innerHTML='<div class="banner"><div><h1>فتح الرحمن في تعليم كلمات القرآن</h1><p>تشمل التدريبات أسئلة استماع وأنشطة توصيل ووضع بطاقات. تشمل الدروس العشرة الأولى تسجيلات القراءة أيضًا.</p></div><div class="row"><button class="primary" id="merged">'+icon('book')+'العرض المدمج</button>'+(teacher?'<button class="secondary" id="archive">'+icon('download')+'كل الملفات</button>':'')+'</div></div><div class="sectionHead"><h2>فهرس الدروس <small id="lessonCount"></small></h2>'+searchField('ابحث باسم الدرس أو رقمه')+'</div><div id="group" class="chips" aria-label="مجموعة الدروس"></div><section class="books" id="cards"></section>';
  click('#merged',()=>openDeck('all','فتح الرحمن',false));click('#archive',()=>openDeck('zip','حزمة الدروس',true));
  $('#search').value=query;$('#search').oninput=e=>{query=e.target.value;renderLessons()};
  $('#group').innerHTML=['الكل',...groups].map((x,i)=>'<button data-category="'+(i-1)+'">'+x+'</button>').join('');
@@ -135,7 +135,7 @@ function renderLessons(){
  const q=normalize(query),data=lessons.filter(x=>(group===-1||x.group===group)&&(!q||normalize(x.title).includes(q)||+q===x.id));
  $('#lessonCount').textContent=ar(data.length)+' من ٥١';
  $('#cards').innerHTML=data.map(x=>{
-  const pages=ar(x.first)+(x.last===x.first?'':' – '+ar(x.last));
+  const pages=x.id===1&&x.first===1?'١، ٦، ٧':ar(x.first)+(x.last===x.first?'':' – '+ar(x.last));
   const title=safe(x.title);
   return '<article class="lesson"><div class="spread"><div class="line num"><span class="number">'+ar(two(x.id))+'</span>'+groups[x.group]+'</div>'+
    '<span class="line listen">'+icon('audio')+(x.audio?'قراءة واستماع':'استماع')+'</span></div>'+

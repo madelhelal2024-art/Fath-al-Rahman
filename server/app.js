@@ -39,6 +39,7 @@ function bundle(env,code,teacher){
  const one=id=>({...manifest[id],key:key(Buffer.from(env.VAULT_KEY,'hex'),'deck-v1/'+id,'base64')});
  if(code==='zip'&&teacher)return {...manifest.zip,sequence:Array.from({length:52},(_,n)=>one(String(n).padStart(2,'0')))};
  if(typeof code!=='string'||! /^(?:0[1-9]|[1-4][0-9]|5[01]|all)$/.test(code))reject('forbidden',403);
+ if(code==='01' && env.ABRAR_LESSON01_KEY) return {...manifest.lesson01,key:env.ABRAR_LESSON01_KEY};
  return one(code);
 }
 async function db(env,op,args){
@@ -65,6 +66,7 @@ export function makeHandler(env=process.env,transport=db){
    if(req.method==='GET'){
     const catalog=await rpc('catalog');
     if(!Array.isArray(catalog)||catalog.length!==51||catalog.some((l,i)=>l.id!==i+1))throw Error('catalog');
+    if(env.ABRAR_LESSON01_KEY) Object.assign(catalog[0],{first:1,last:7,practice:31,exercises:8,listening:8,matching:0,placement:0});
     const sum=k=>catalog.reduce((n,l)=>n+l[k],0);
     const info={ok:true,lessons:catalog.length,edition:manifest.zip.digest.slice(0,12),
      questions:sum('exercises'),listening:sum('listening'),matching:sum('matching'),placement:sum('placement')};
