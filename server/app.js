@@ -1,3 +1,4 @@
+import {lessons as localLessons} from '../public/catalog.js';
 import {createHmac,randomBytes,scrypt as rawScrypt, timingSafeEqual} from 'node:crypto';
 import {promisify} from 'node:util';
 import {readFileSync} from 'node:fs';
@@ -64,11 +65,13 @@ export function makeHandler(env=process.env,transport=db){
   try{
    for(const k of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','SERVER_TOKEN','TEACHER_EMAIL','STUDENT_HASH','IDENTITY_KEY','VAULT_KEY'])if(!env[k])throw Error('config');
    if(req.method==='GET'){
-    const catalog=await rpc('catalog');
-    if(!Array.isArray(catalog)||catalog.length!==51||catalog.some((l,i)=>l.id!==i+1))throw Error('catalog');
+    let catalog;
+    try { catalog=await rpc('catalog'); } catch { catalog=null; }
+    let source='database';
+    if(!Array.isArray(catalog)||catalog.length!==51||catalog.some((l,i)=>l.id!==i+1)){catalog=structuredClone(localLessons);source='bundled';}
     if(env.ABRAR_LESSON01_KEY) Object.assign(catalog[0],{first:1,last:7,practice:31,exercises:8,listening:8,matching:0,placement:0});
     const sum=k=>catalog.reduce((n,l)=>n+l[k],0);
-    const info={ok:true,lessons:catalog.length,edition:manifest.zip.digest.slice(0,12),
+    const info={ok:true,source,lessons:catalog.length,edition:manifest.zip.digest.slice(0,12),
      questions:sum('exercises'),listening:sum('listening'),matching:sum('matching'),placement:sum('placement')};
     if(req.query?.catalog==='1')info.catalog=catalog;
     return send(info);
